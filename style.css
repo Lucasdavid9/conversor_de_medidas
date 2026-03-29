@@ -1,0 +1,276 @@
+:root {
+    --bg: radial-gradient(circle at 20% 20%, #1b2735, #090a0f);
+    --glass: rgba(255, 255, 255, 0.08);
+    --border: rgba(255, 255, 255, 0.15);
+    --hot: #ff6b35;
+    --cold: #00bcd4;
+    --text: #f8f9fa;
+    --muted: #cfd3d6;
+    --radius: 16px;
+    --transition: 0.25s ease;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: "Inter", system-ui, sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+    text-align: center;
+    padding: 40px 20px 0; 
+    max-width: 900px;
+    width: 100%;
+}
+
+header h1 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: var(--cold);
+    text-shadow: 0 0 12px rgba(0, 188, 212, 0.5);
+}
+
+/* --- ESTILOS DO MENU DE ABAS (TABS) --- */
+
+.tabs {
+    display: flex;
+    width: 100%;
+    max-width: 900px;
+    padding: 0 20px;
+    margin-bottom: 20px;
+    justify-content: center;
+}
+
+.tab-button {
+    flex: 1;
+    max-width: 450px;
+    padding: 12px 20px;
+    border: 1px solid var(--border);
+    background: var(--glass);
+    color: var(--text);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    border-radius: var(--radius) var(--radius) 0 0;
+    margin: 0 2px;
+}
+
+.tab-button.active {
+    background: rgba(0, 188, 212, 0.15); 
+    border-bottom: 3px solid var(--cold);
+    transform: translateY(2px);
+}
+
+.tab-button:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* --- ESTILOS DE CONTEÚDO (Para controle de exibição) --- */
+
+.tab-content {
+    display: none; 
+    width: 100%;
+    padding: 0 20px 40px;
+    max-width: 1000px; 
+}
+
+.tab-content.active {
+    display: block; 
+}
+
+/* --- ESTILOS DA SEÇÃO DE CRÉDITOS --- */
+
+.credits-container {
+    max-width: 900px;
+    width: 100%;
+    display: block;
+    margin: 0 auto;
+}
+
+.credits-container h1 {
+    margin-top: 0;
+}
+
+.site-objective p {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.6;
+    text-align: justify;
+    margin: 0;
+    padding: 0;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: var(--border);
+    margin: 25px 0;
+}
+
+.team-info {
+    text-align: center;
+}
+
+.team-info ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: inline-block;
+    background: none; 
+    border: none;
+    padding: 0;
+}
+
+.team-info li {
+    font-size: 16px;
+    color: var(--text);
+    margin: 10px 0;
+    text-align: left;
+}
+
+
+/* --- ESTILOS DO CONVERSOR (Mantidos e limpos) --- */
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: center;
+    max-width: 1000px;
+    width: 100
+}
+
+.card {
+    background: var(--glass);
+    backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    flex: 1;
+    min-width: 320px;
+    max-width: 460px;
+    transition: transform var(--transition), box-shadow var(--transition);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
+}
+
+h1.card-title {
+    font-size: 1.4rem;
+    text-align: center;
+    margin: 0 0 18px;
+    font-weight: 600;
+}
+
+label {
+    display: block;
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+input[type="number"] {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.05);
+    color: var(--text);
+    font-size: 15px;
+    margin-bottom: 12px;
+    transition: border var(--transition);
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--cold);
+}
+
+.btn-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, filter 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+.btn.hot { background: var(--hot); color: #fff; }
+.btn.cold { background: var(--cold); color: #000; }
+.btn.convert {
+    background: linear-gradient(90deg, var(--cold), var(--hot));
+    color: #fff;
+    font-weight: 700;
+}
+.btn.clear {
+    background: rgba(255,255,255,0.12);
+    color: var(--muted);
+}
+
+.btn.active {
+    box-shadow: 0 0 10px var(--cold);
+    filter: brightness(1.15);
+}
+
+.result {
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 12px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 15px;
+    display: none;
+}
+
+.history {
+    background: rgba(255,255,255,0.05);
+    border-radius: 8px;
+    padding: 10px;
+    margin-top: 12px;
+    max-height: 120px;
+    overflow-y: auto;
+    font-size: 13px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+    font-size: 14px;
+}
+
+th, td {
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 8px;
+    text-align: center;
+}
+
+th {
+    background: rgba(255,255,255,0.08);
+}

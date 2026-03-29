@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Conversor de Unidades</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Conversor de Unidades</h1>
+    </header>
+
+    <nav class="tabs">
+        <button class="tab-button active" data-tab="converter">Conversor</button>
+        <button class="tab-button" data-tab="credits">Créditos</button>
+    </nav>
+
+    <section id="converter" class="tab-content active">
+        <div class="container">
+            <div class="card">
+                <h1 class="card-title">🌡️ Conversor de Temperatura</h1>
+                <div class="btn-group">
+                    <button id="btnCtoF" class="btn hot active">C → F</button>
+                    <button id="btnFtoC" class="btn cold">F → C</button>
+                </div>
+                <label for="tempValor">Valor</label>
+                <input id="tempValor" type="number" step="any" placeholder="Digite o valor" />
+                <button id="btnTempConvert" class="btn convert">Converter</button>
+                <button id="btnTempClear" class="btn clear">Limpar Histórico</button>
+                <div id="tempResultado" class="result"></div>
+                <div id="tempHistorico" class="history"></div>
+            </div>
+
+            <div class="card">
+                <h1 class="card-title">📏 Conversor de Comprimento</h1>
+                <div class="btn-group">
+                    <button id="btnCmToM" class="btn cold active">cm → m</button>
+                    <button id="btnMtoCm" class="btn hot">m → cm</button>
+                </div>
+                <label for="lenValor">Valor</label>
+                <input id="lenValor" type="number" step="any" placeholder="Digite o valor" />
+                <button id="btnLenConvert" class="btn convert">Converter</button>
+                <button id="btnLenClear" class="btn clear">Limpar Histórico</button>
+                <div id="lenResultado" class="result"></div>
+                <div id="lenHistorico" class="history"></div>
+
+                <table>
+                    <thead>
+                        <tr><th>Unidade</th><th>Equivalência</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1 km</td><td>1000 m</td></tr>
+                        <tr><td>1 km</td><td>10000 dm</td></tr>
+                        <tr><td>1 km</td><td>100000 cm</td></tr>
+                        <tr><td>1 km</td><td>1000000 mm</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="credits" class="tab-content">
+        <div class="credits-container card">
+            
+            <h1 class="card-title">📝 Objetivo do Projeto</h1>
+            <div class="site-objective">
+                <p>
+                    Nosso objetivo é criar um <strong>Conversor de Unidades responsivo e de fácil uso</strong> (implementado em <strong>HTML, CSS e JavaScript</strong>) 
+                    que permita a conversão entre <strong>Celsius ⇄ Fahrenheit</strong> e <strong>centímetros ⇄ metros</strong> com histórico de operações. 
+                    O projeto será gerido com a <strong>metodologia SCRUM</strong> e um <strong>quadro Kanban</strong>, organizando o desenvolvimento em sprints com backlog, planejamento, dailies, revisões e retrospectivas. 
+                    Além do código-fonte funcional, entregaremos documentação e evidências práticas do uso das metodologias — incluindo backlog do produto, planejamento de sprints, imagens do quadro Kanban, relatos das reuniões diárias, revisão e retrospectiva de cada sprint — comprovando a organização e qualidade do processo.
+                </p>
+            </div>
+            
+            <hr>
+
+            <h1 class="card-title">👨‍💻 Equipe</h1>
+            <div class="team-info">
+                <ul>
+                    <li><strong>Lucas Campos</strong></li>
+                    <li><strong>Lucas David</strong></li>
+                    <li><strong>Jowan Caio</strong></li>
+                    <li><strong>Sidney Tiago</strong></li>
+                    <li><strong>Luan Barbosa</strong></li>
+                    <li><strong>Felepy Diniz</strong></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
